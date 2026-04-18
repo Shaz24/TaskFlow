@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Student Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="notification-container"></div>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <span class="icon">📅</span>
+                <h1>TaskFlow</h1>
+            </div>
+            <div class="stats">
+                <span id="pending-count">0 Pending / Overdue</span>
+                <button id="clear-all-btn" class="btn-text" title="Delete all tasks">Clear All</button>
+            </div>
+        </header>
+
+        <main>
+            <section class="task-form-card">
+                <h2>Create New Task</h2>
+                <form id="task-form">
+                    <div class="input-group">
+                        <label for="task-name">Task Name</label>
+                        <input type="text" id="task-name" placeholder="e.g., Assignment 1: Web Dev" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="task-deadline">Deadline</label>
+                        <input type="datetime-local" id="task-deadline" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Add Task</button>
+                </form>
+            </section>
+
+            <section class="task-list-container">
+                <div class="list-controls">
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="task-search" placeholder="Search tasks...">
+                    </div>
+                </div>
+                <div class="list-header">
+                    <h2>Active Tasks</h2>
+                    <div class="filters">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="Pending">Pending</button>
+                        <button class="filter-btn" data-filter="Overdue">Overdue</button>
+                        <button class="filter-btn" data-filter="Completed">Completed</button>
+                    </div>
+                </div>
+                <div id="task-list" class="task-grid">
+                    <!-- Tasks will be injected here -->
+                </div>
+                <div id="empty-state" class="empty-state">
+                    <div class="empty-icon">📂</div>
+                    <p>No tasks found. Your schedule is clear!</p>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
